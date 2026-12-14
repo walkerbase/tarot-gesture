@@ -1,0 +1,9 @@
+services:
+  tarot-gesture:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tarot-gesture-app
+    ports:
+      - "${TAROT_HOST_PORT:-37421}:8421"
+    restart: unless-stopped
