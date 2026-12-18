@@ -216,14 +216,15 @@ let cachedLandmarker: HandLandmarker | null = null;
 export async function createHandLandmarker(): Promise<HandLandmarker> {
   if (cachedLandmarker) return cachedLandmarker;
 
-  const vision = await FilesetResolver.forVisionTasks(
-    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm'
-  );
+  const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+
+  const vision = await FilesetResolver.forVisionTasks(`${baseUrl}mediapipe/wasm`);
 
   cachedLandmarker = await HandLandmarker.createFromOptions(vision, {
     baseOptions: {
-      modelAssetPath:
-        'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+      modelAssetPath: `${baseUrl}mediapipe/hand_landmarker.task`,
       delegate: 'GPU',
     },
     runningMode: 'VIDEO',
